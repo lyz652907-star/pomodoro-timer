@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>番茄钟</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: #f8d4c9;
+      color: #5c3d3d;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      user-select: none;
+      -webkit-app-region: drag;
+    }
+    .container {
+      text-align: center;
+      padding: 30px 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 24px;
+      -webkit-app-region: no-drag;
+    }
+    .tab {
+      flex: 1;
+      padding: 8px 0;
+      border: 1px solid #e8b8a8;
+      border-radius: 8px;
+      background: #fff;
+      color: #b08a82;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .tab.active { background: #d4846b; border-color: #d4846b; color: #fff; }
+    .tab:hover:not(.active) { color: #5c3d3d; background: #fce8e1; }
+
+    .timer-ring {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 24px;
+    }
+    .timer-ring svg { transform: rotate(-90deg); }
+    .timer-ring .bg { fill: none; stroke: #f0c8bb; stroke-width: 8; }
+    .timer-ring .fg {
+      fill: none;
+      stroke: #d4846b;
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.3s linear;
+    }
+    .timer-text {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 52px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 2px;
+      color: #5c3d3d;
+    }
+    .timer-label {
+      color: #b08a82;
+      font-size: 14px;
+      margin-top: -16px;
+      margin-bottom: 20px;
+    }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      -webkit-app-region: no-drag;
+    }
+    .btn {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-play {
+      width: 58px; height: 58px;
+      background: #d4846b;
+      color: #fff;
+      font-size: 22px;
+      box-shadow: 0 2px 8px rgba(212, 132, 107, 0.35);
+    }
+    .btn-play:hover { background: #c0705a; }
+    .btn-play.paused { background: #9bb5a3; }
+    .btn-secondary {
+      background: #fff;
+      color: #b08a82;
+      border: 1px solid #e8b8a8;
+    }
+    .btn-secondary:hover { color: #5c3d3d; background: #fce8e1; }
+
+    .stats {
+      margin-top: 20px;
+      font-size: 13px;
+      color: #b08a82;
+    }
+    .stats span { color: #d4846b; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="tabs">
+    <button class="tab active" data-mode="work">工作</button>
+    <button class="tab" data-mode="shortBreak">短休息</button>
+    <button class="tab" data-mode="longBreak">长休息</button>
+  </div>
+
+  <div class="timer-ring">
+    <svg width="240" height="240" viewBox="0 0 240 240">
+      <circle class="bg" cx="120" cy="120" r="110" />
+      <circle class="fg" id="progress" cx="120" cy="120" r="110"
+              stroke-dashoffset="0" />
+    </svg>
+    <div class="timer-text" id="timeDisplay">25:00</div>
+  </div>
+  <div class="timer-label" id="statusLabel">准备开始</div>
+
+  <div class="controls">
+    <button class="btn btn-secondary" id="btnReset" title="重置">↺</button>
+    <button class="btn btn-play" id="btnPlay" title="开始">▶</button>
+    <button class="btn btn-secondary" id="btnSkip" title="跳过">⏭</button>
+  </div>
+  <div class="stats">
+    已完成 <span id="sessionCount">0</span> 个番茄
+  </div>
+</div>
+<script src="renderer.js"></script>
+</body>
+</html>
